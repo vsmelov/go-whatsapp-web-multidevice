@@ -69,6 +69,7 @@ func syncKeysDevice(ctx context.Context, db, keysDB *sqlstore.Container, jid typ
 
 // InitWaCLI initializes the WhatsApp client
 func InitWaCLI(ctx context.Context, storeContainer, keysStoreContainer *sqlstore.Container, chatStorageRepo domainChatStorage.IChatStorageRepository) *whatsmeow.Client {
+	refreshWAVersion(ctx)
 	device, err := storeContainer.GetFirstDevice(ctx)
 	if err != nil {
 		log.Errorf("Failed to get device: %v", err)

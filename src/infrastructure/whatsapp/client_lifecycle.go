@@ -1,6 +1,8 @@
 package whatsapp
 
 import (
+	"context"
+
 	domainChatStorage "github.com/aldinokemal/go-whatsapp-web-multidevice/domains/chatstorage"
 	"go.mau.fi/whatsmeow"
 	"go.mau.fi/whatsmeow/store/sqlstore"
@@ -21,6 +23,7 @@ func getStoreContainers() (*sqlstore.Container, *sqlstore.Container) {
 
 // InitializeDeviceManager creates the global DeviceManager if it doesn't exist.
 func InitializeDeviceManager(storeContainer, keysStoreContainer *sqlstore.Container, chatStorageRepo domainChatStorage.IChatStorageRepository) *DeviceManager {
+	refreshWAVersion(context.Background())
 	globalStateMu.Lock()
 	defer globalStateMu.Unlock()
 	if deviceManager == nil {
